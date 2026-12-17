@@ -1,98 +1,40 @@
-# Laboratorio 3 — Préstamo a domicilio con estilo
+# Biblioteca Universitaria: préstamo a domicilio
 
-**Biblioteca Universitaria**
-Desarrollo de Software V · Módulo III: Páginas web y CSS
-Prof. José Peralta B. · Universidad Tecnológica de Panamá, Centro Regional de Veraguas
+Proyecto semestral de Desarrollo de Software V (8400), II semestre de 2026. Equipo 03, grupo 4GS121, Universidad Tecnológica de Panamá, Centro Regional de Veraguas. Profesor José Peralta B.
 
----
+| Integrante | Código | Aporte en la base del proyecto |
+| --- | --- | --- |
+| Noriel Barrios | 4GS121-03 | Portada y menú compartido |
+| Victorio Cibala | 4GS121-04 | Catálogo y carga de títulos desde JSON |
+| Hector Uribe | 4GS121-15 | Formulario, tabla de préstamos y lógica de renovación |
 
-## Qué contiene este paquete
+[Sitio publicado](https://noriel-barrios.github.io/2026ii-dsv-proyecto-4gs121-eq03/) · [Repositorio del equipo](https://github.com/noriel-barrios/2026ii-dsv-proyecto-4gs121-eq03)
 
-| Archivo | Qué es |
+## Cómo abrirlo
+
+Desde la carpeta que contiene `index.html`, ejecuta `python -m http.server 8000` o abre esa carpeta con Live Server. En Python, visita [http://localhost:8000/](http://localhost:8000/). El doble clic abre el sitio con `file://` y permite comprobar el menú de respaldo y los errores de carga de las tablas.
+
+## Páginas y datos
+
+- `index.html` explica las reglas del servicio y enlaza al reglamento.
+- `catalogo.html` construye las tablas desde `data/catalogo.json` y `data/cuenta.json`.
+- `prestamo.html` valida una solicitud y confirma la simulación en el navegador.
+- `creditos.html` identifica al equipo y documenta las fuentes y licencias.
+- `menu.html` contiene la lista de navegación común. `assets/` reúne estilos, scripts, imágenes y la fuente local.
+
+El navegador obtiene menú y datos por GET. Al pulsar **Renovar**, se verifica la cuenta y se suman siete días a la devolución. Cada préstamo admite hasta tres renovaciones si la cuenta está al día. El ejemplar e.1 se reserva para sala. La cuenta vuelve a su estado inicial al recargar. En un sitio estático, un formulario válido se puede comprobar localmente. El registro de solicitudes requeriría un servidor que procese el POST.
+
+## Pruebas para la exposición
+
+| Caso | Comprobación |
 | --- | --- |
-| `assets/css/base.css` | Hoja del integrante A: variables, tipografía, cabecera, menú, distribución y pie. Con sus secciones comentadas y vacías. |
-| `assets/css/tablas.css` | Hoja del integrante B: las dos tablas del catálogo. |
-| `assets/css/formularios.css` | Hoja del integrante C: el formulario de préstamo. |
-| `assets/fonts/lora-700.woff2` | Fuente Lora (negrita) para los títulos, alojada en el sitio. |
-| `assets/fonts/OFL.txt` | Licencia de la fuente (SIL Open Font License). Se conserva junto a ella. |
-| `README.md` | Este archivo. Sustituye al del Laboratorio 2. |
+| Carga normal | Revisar la fecha del catálogo, los cinco títulos, los dos préstamos y la consola |
+| Sin servidor | Abrir `catalogo.html` por doble clic |
+| Sin menú | Retirar temporalmente `menu.html` y comprobar el enlace de respaldo |
+| Datos ausentes | Retirar `data/catalogo.json`, restaurarlo y pulsar Reintentar |
+| Límite | Renovar Clean Code dos veces y comprobar el aviso y el bloqueo |
+| Multas o adeudos | Probar `"multas": 2.5` y `"adeudos": true` por separado en una copia local |
+| Formulario | Intentar un envío vacío y otro con correo ajeno al dominio institucional |
+| Adaptable | Revisar el sitio a 320 px y alternar el modo oscuro del sistema |
 
-## Qué vas a construir
-
-El sitio del Laboratorio 2 **con su diseño**: las mismas tres páginas, sin
-contenido nuevo, ahora con tres hojas de estilo escritas por el equipo, solo
-con CSS (sin Bootstrap ni otro framework).
-
-| Ejercicio | Hoja | Página donde se ve | Qué practica |
-| --- | --- | --- | --- |
-| E01 | `base.css` | Las tres | Variables, fuente propia, cabecera y menú con Flexbox, distribución con Grid y *Mobile First*. |
-| E02 | `tablas.css` | `catalogo.html` | Tablas legibles y adaptables: contenedor desplazable, columna fija con `sticky`, estados. |
-| E03 | `formularios.css` | `prestamo.html` | Formulario en una columna en el teléfono y dos desde 48em, estados de validación y objetivos de 24 px. |
-
-## Se trabaja en equipo
-
-Los mismos equipos del Laboratorio 2, en un **repositorio nuevo**:
-
-| Dónde | Qué va |
-| --- | --- |
-| `2026ii-dsv-lab03-4gs121-eqEE` | El repositorio del equipo para este laboratorio. Parte de una copia del `docs/` del Laboratorio 2. |
-| `docs/modulos/m03-css/lab03-biblioteca/` | La copia final en el portafolio de **cada** integrante. |
-
-## Dónde va
-
-```
-lab03-biblioteca/
-├── README.md                 ← este archivo
-├── index.html                ← nuevas hojas y aria-current
-├── catalogo.html             ← ídem + dos clases de estado
-├── prestamo.html             ← nuevas hojas y aria-current
-└── assets/
-    ├── css/
-    │   ├── base.css          ← E01 (A)
-    │   ├── tablas.css        ← E02 (B)
-    │   └── formularios.css   ← E03 (C)
-    ├── fonts/                ← Lora y su licencia
-    └── img/logo-biblioteca.svg
-```
-
-`biblioteca-base.css` del Laboratorio 2 **se elimina**: la sustituyen las tres
-hojas.
-
-## Cómo empezar
-
-1. Un integrante crea el repositorio del equipo, público, añade a los demás
-   como colaboradores y sube el `docs/` del Laboratorio 2.
-2. En una primera rama, ese integrante sustituye el `README.md`, copia la
-   carpeta `assets/` de este paquete, elimina `biblioteca-base.css` y enlaza
-   las tres hojas en las tres páginas. La fusiona con un pull request.
-3. Después, cada integrante trabaja su hoja en una rama propia; la integra
-   con un pull request que revisa otro integrante.
-
-## Antes de entregar
-
-1. Revisa las tres páginas a **320 px**, a **768 px** y a **1280 px** con el
-   modo dispositivo (**Ctrl+Shift+M**) y la consola abierta (**F12** o
-   **Ctrl+Shift+I**): sin desplazamiento horizontal y sin recursos bloqueados.
-2. Valida las tres hojas en <https://jigsaw.w3.org/css-validator/> y pasa
-   Lighthouse (accesibilidad 90 o más) en las tres páginas.
-3. Cada integrante copia la versión final en
-   `docs/modulos/m03-css/lab03-biblioteca/` de su portafolio y registra la
-   ficha del laboratorio en `docs/modulos/index.html`.
-4. Confirma y sube, desde tu portafolio:
-
-   ```bash
-   git add docs/modulos/m03-css/lab03-biblioteca docs/modulos/index.html
-   git commit -m "Laboratorio 3: diseño del sitio de préstamo a domicilio"
-   git push
-   ```
-
-5. Cada integrante sube a Moodle la evidencia del equipo, con **su** nombre de
-   archivo (`4GS121-NN_Apellido-Nombre_M03_Lab03.pdf`) y **sus** conclusiones.
-
-## Recuerda
-
-- Los datos del equipo siguen **en la cabecera** de las tres páginas.
-- La política de seguridad no cambia: la fuente va alojada en el sitio, así que
-  `'self'` basta.
-- Nada de `!important`, de anchos fijos en `px` para el diseño ni de
-  `user-scalable=no`.
+La base conserva los aportes de los PR [#2, menú](https://github.com/noriel-barrios/2026ii-dsv-lab04-4gs121-eq03/pull/2), [#3, catálogo](https://github.com/noriel-barrios/2026ii-dsv-lab04-4gs121-eq03/pull/3) y [#4, préstamos](https://github.com/noriel-barrios/2026ii-dsv-lab04-4gs121-eq03/pull/4) del Laboratorio 4.

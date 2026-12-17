@@ -25,6 +25,7 @@
   --primario: #1b5e4b;
   --sobre-primario: #ffffff;
   --acento: #b7791f;
+  --subtitulo-cabecera: #f2cb82;
   --error: #b42318;
   --cabecera: #172521;
   --sobre-cabecera: #f4f7f5;
@@ -164,7 +165,7 @@ body > header hgroup {
 }
 
 body > header hgroup p {
-  color: var(--acento);
+  color: var(--subtitulo-cabecera);
   font-weight: 600;
 }
 
@@ -251,14 +252,14 @@ main > p:first-child {
 }
 
 @media (width >= 64em) {
-  main:has(> aside) {
+  main.portada {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 18rem;
     column-gap: var(--e4);
     align-items: start;
   }
 
-  main > aside {
+  main.portada > aside {
     grid-column: 2;
     grid-row: 1 / span 4;
     position: sticky;

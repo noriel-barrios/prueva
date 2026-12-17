@@ -12,8 +12,6 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/tablas.css">
   <link rel="stylesheet" href="assets/css/formularios.css">
-  <!-- Laboratorio 4 -->
-  <link rel="stylesheet" href="assets/css/lab04.css">
   <script src="assets/js/menu.js" defer></script>
 </head>
 <body id="arriba">
@@ -33,12 +31,12 @@
 </header>
 
 <nav id="menu" aria-label="Navegación del sitio">
-  <h2>La biblioteca</h2>
+  <p>La biblioteca</p>
   <ul>
-    <li><a href="index.html">Préstamo a domicilio</a></li>
+    <li><a href="index.html" aria-current="page">Préstamo a domicilio</a></li>
   </ul>
 </nav>
-  <main id="contenido">
+  <main id="contenido" class="portada">
     <section id="servicio">
       <h2>¿Qué es el préstamo a domicilio?</h2>
       <p>
@@ -62,6 +60,7 @@
         <li>El préstamo se registra en la cuenta del usuario.</li>
         <li>Para renovar, el usuario no debe tener adeudos ni multas.</li>
         <li>Cada préstamo se puede renovar hasta tres veces.</li>
+        <li>Cada renovación amplía la devolución en siete días.</li>
       </ol>
     </section>
 
@@ -84,7 +83,7 @@
 
   <footer>
     <address>Biblioteca Universitaria · Avenida de la Biblioteca, Santiago, Veraguas, Panamá</address>
-    <p>Última actualización: <time datetime="2026-11-22">22 de noviembre de 2026</time></p>
+    <p>Última actualización: <time datetime="2026-12-17">17 de diciembre de 2026</time></p>
     <p>Los datos del catálogo, los préstamos y el contacto son ficticios.</p>
     <p><a href="#arriba">Volver arriba</a></p>
   </footer>

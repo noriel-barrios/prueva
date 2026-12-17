@@ -1,0 +1,19 @@
+.equipo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--e2);
+}
+
+.equipo article {
+  padding: var(--e2);
+  border: 0.0625rem solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+}
+
+.equipo a,
+#proyecto a,
+#fuentes a {
+  display: inline-block;
+  min-block-size: 1.5rem;
+}

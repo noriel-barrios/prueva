@@ -1,9 +1,7 @@
-/* prestamos.js · Integrante C · catalogo.html
-   «Mis préstamos» desde data/cuenta.json y la regla de renovación.
-   Completa los TODO en orden, con la guía abierta (E03). */
+/* «Mis préstamos» y la regla de renovación de la biblioteca. */
 
 const MAX_RENOVACIONES = 3;    // reglamento: hasta tres veces
-const DIAS_POR_RENOVACION = 7; // valor de ejemplo del laboratorio
+const DIAS_POR_RENOVACION = 7;
 
 // Referencias (ya escritas)
 const cuerpoPrestamos = document.querySelector("#cuerpo-prestamos");
@@ -13,21 +11,9 @@ const avisoRenovacion = document.querySelector("#aviso-renovacion");
 
 let cuenta = null; // los datos de la cuenta, cuando lleguen
 
-// Funciones auxiliares YA RESUELTAS
-// crearFecha("2026-11-24") → <time datetime="2026-11-24">24 nov 2026</time>
-function crearFecha(iso) {
-  const time = document.createElement("time");
-  time.dateTime = iso;
-  time.textContent = new Date(`${iso}T12:00`).toLocaleDateString("es-PA", {
-    day: "numeric", month: "short", year: "numeric",
-  });
-  return time;
-}
-
-// sumarDias("2026-11-24", 7) → "2026-12-01"
 function sumarDias(iso, dias) {
-  const fecha = new Date(`${iso}T12:00`); // al mediodía: evita saltos de día por la zona horaria
-  fecha.setDate(fecha.getDate() + dias);
+  const fecha = new Date(`${iso}T00:00:00Z`);
+  fecha.setUTCDate(fecha.getUTCDate() + dias);
   return fecha.toISOString().slice(0, 10);
 }
 
@@ -46,6 +32,7 @@ function crearFilaPrestamo(prestamo, indice) {
   // 1. Título
   const th = document.createElement("th");
   th.scope = "row";
+  th.id = `prestamo-${indice}`;
   const cite = document.createElement("cite");
   cite.textContent = prestamo.titulo;
   th.append(cite);
@@ -85,7 +72,12 @@ function crearFilaPrestamo(prestamo, indice) {
     accion.append(nota);
   }
 
-  fila.append(th, ejemplar, prestado, devolver, renovaciones, accion);
+  const celdas = [ejemplar, prestado, devolver, renovaciones, accion];
+  const columnas = ["ejemplar", "inicio", "devolucion", "renovaciones", "accion"];
+  celdas.forEach((celda, posicion) => {
+    celda.setAttribute("headers", `${th.id} prestamo-${columnas[posicion]}`);
+  });
+  fila.append(th, ...celdas);
   return fila;
 }
 
@@ -110,8 +102,13 @@ cuerpoPrestamos.addEventListener("click", (evento) => {
   prestamo.renovaciones += 1;
   prestamo.devolver = sumarDias(prestamo.devolver, DIAS_POR_RENOVACION);
   pintarPrestamos();
-  avisoRenovacion.textContent =
-    `Renovaste «${prestamo.titulo}». Nueva fecha de devolución: ${prestamo.devolver}.`;
+  avisoRenovacion.replaceChildren(
+    `Renovaste «${prestamo.titulo}». Nueva fecha de devolución: `,
+    crearFecha(prestamo.devolver),
+    ".",
+  );
+  const botonActual = cuerpoPrestamos.querySelector(`[data-indice="${boton.dataset.indice}"]`);
+  (botonActual.disabled ? avisoRenovacion : botonActual).focus();
 });
 
 // C5 cargarPrestamos(): fetch y estados, igual que el catálogo.
@@ -120,7 +117,7 @@ async function cargarPrestamos() {
   estadoPrestamos.textContent = "Cargando tus préstamos…";
 
   try {
-    const respuesta = await fetch("data/cuenta.json");
+    const respuesta = await fetch("data/cuenta.json", { cache: "no-cache" });
     if (!respuesta.ok) {
       throw new Error(`el servidor respondió ${respuesta.status}`);
     }
@@ -139,5 +136,4 @@ async function cargarPrestamos() {
   }
 }
 
-// C6 cargarPrestamos ya está escrita: se quitaron las barras.
 cargarPrestamos();

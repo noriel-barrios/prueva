@@ -12,9 +12,9 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/tablas.css">
   <link rel="stylesheet" href="assets/css/formularios.css">
-  <!-- Laboratorio 4 -->
-  <link rel="stylesheet" href="assets/css/lab04.css">
+  <link rel="stylesheet" href="assets/css/catalogo.css">
   <script src="assets/js/menu.js" defer></script>
+  <script src="assets/js/fechas.js" defer></script>
   <script src="assets/js/catalogo.js" defer></script>
   <script src="assets/js/prestamos.js" defer></script>
 </head>
@@ -36,7 +36,7 @@
   </header>
 
   <nav id="menu" aria-label="Navegación del sitio">
-    <h2>La biblioteca</h2>
+    <p>La biblioteca</p>
     <ul>
       <li><a href="index.html">Préstamo a domicilio</a></li>
     </ul>
@@ -45,6 +45,7 @@
   <main id="contenido">
     <section id="catalogo">
       <h2>Colección General</h2>
+      <p id="fecha-catalogo" class="fecha-catalogo" hidden></p>
       <p id="estado-catalogo" class="estado" role="status"></p>
       <div tabindex="0" role="region" aria-labelledby="cap-catalogo">
         <table>
@@ -54,13 +55,8 @@
             <col>
             <col>
           </colgroup>
-          <colgroup>
-            <col>
-          </colgroup>
-          <colgroup>
-            <col>
-            <col>
-          </colgroup>
+          <colgroup span="1"></colgroup>
+          <colgroup span="2"></colgroup>
           <thead>
             <tr>
               <th id="col-titulo" scope="col" rowspan="2">Título</th>
@@ -75,6 +71,12 @@
             </tr>
           </thead>
           <tbody id="cuerpo-catalogo"></tbody>
+          <tfoot>
+            <tr>
+              <th id="etiqueta-total-catalogo" scope="row" colspan="5">Títulos del catálogo</th>
+              <td id="total-catalogo" headers="etiqueta-total-catalogo">0</td>
+            </tr>
+          </tfoot>
         </table>
       </div>
     </section>
@@ -85,35 +87,40 @@
       <div tabindex="0" role="region" aria-labelledby="cap-prestamos">
         <table aria-describedby="nota-prestamos">
           <caption id="cap-prestamos">Préstamos activos de la cuenta</caption>
+          <colgroup span="6"></colgroup>
           <thead>
             <tr>
-              <th scope="col">Título</th>
-              <th scope="col">Ejemplar</th>
-              <th scope="col">Prestado el</th>
-              <th scope="col">Devolver el</th>
-              <th scope="col">Renovaciones</th>
-              <th scope="col">Renovar</th>
+              <th id="prestamo-titulo" scope="col">Título</th>
+              <th id="prestamo-ejemplar" scope="col">Ejemplar</th>
+              <th id="prestamo-inicio" scope="col">Prestado el</th>
+              <th id="prestamo-devolucion" scope="col">Devolver el</th>
+              <th id="prestamo-renovaciones" scope="col">Renovaciones</th>
+              <th id="prestamo-accion" scope="col">Renovar</th>
             </tr>
           </thead>
           <tbody id="cuerpo-prestamos"></tbody>
           <tfoot>
             <tr>
-              <th scope="row" colspan="5">Préstamos activos</th>
-              <td id="total-prestamos">0</td>
+              <th id="etiqueta-total-prestamos" scope="row" colspan="5">Préstamos activos</th>
+              <td id="total-prestamos" headers="etiqueta-total-prestamos">0</td>
             </tr>
           </tfoot>
         </table>
       </div>
       <p id="nota-prestamos">
-        Cada préstamo se renueva hasta tres veces, siempre que la cuenta no tenga adeudos ni multas. El segundo ya no admite más renovaciones.
+        Cada préstamo admite hasta tres renovaciones de siete días si la cuenta está al día.
       </p>
-      <p id="aviso-renovacion" class="aviso" aria-live="polite"></p>
+      <p id="aviso-renovacion" class="aviso" role="status" tabindex="-1"></p>
     </section>
+    <aside>
+      <h2>Renovaciones en esta demostración</h2>
+      <p>Los cambios se aplican durante la visita. Al recargar se recupera la cuenta original.</p>
+    </aside>
   </main>
 
   <footer>
     <address>Biblioteca Universitaria · Avenida de la Biblioteca, Santiago, Veraguas, Panamá</address>
-    <p>Última actualización: <time datetime="2026-11-22">22 de noviembre de 2026</time></p>
+    <p>Última actualización: <time datetime="2026-12-17">17 de diciembre de 2026</time></p>
     <p>Los datos del catálogo, los préstamos y el contacto son ficticios.</p>
     <p><a href="#arriba">Volver arriba</a></p>
   </footer>

@@ -1,4 +1,4 @@
-/* E01: carga el menú compartido en las tres páginas. */
+/* Carga el menú compartido y conserva el enlace de respaldo si falla. */
 async function cargarMenu() {
   const nav = document.querySelector("#menu");
 

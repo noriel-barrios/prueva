@@ -77,6 +77,16 @@ form textarea {
   resize: vertical;
 }
 
+#estado-solicitud:empty {
+  margin: 0;
+}
+
+#estado-solicitud:not(:empty) {
+  padding: var(--e2);
+  border-inline-start: 0.25rem solid var(--primario);
+  background: var(--superficie);
+}
+
 /* ---------------------------------------------------------------------
    3. Dos columnas desde 48em
       Etiquetas en la primera columna; campos y ayudas en la segunda.

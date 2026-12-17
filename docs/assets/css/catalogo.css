@@ -1,16 +1,20 @@
-/* lab04.css · Laboratorio 4: lo que aparece por JavaScript.
-   Usa las variables de base.css. */
-.estado:empty,
-.aviso:empty { display: none; }
+.fecha-catalogo {
+  color: var(--texto-suave);
+}
 
-.estado {
+.estado:empty,
+.aviso:empty {
+  margin: 0;
+}
+
+.estado:not(:empty) {
   padding: var(--e2);
   border-radius: var(--radio);
   background-color: color-mix(in srgb, var(--primario) 10%, transparent);
 }
 .estado.con-error {
   color: var(--error);
-  background-color: color-mix(in srgb, var(--error) 10%, transparent);
+  background-color: color-mix(in srgb, var(--error) 10%, var(--superficie));
 }
 .estado button,
 .renovar {
@@ -37,7 +41,7 @@
   color: var(--texto-suave);
   font-size: 0.85rem;
 }
-.aviso {
+.aviso:not(:empty) {
   padding: var(--e2);
   border-inline-start: 4px solid var(--primario);
   background-color: var(--superficie);
