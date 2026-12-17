@@ -8,7 +8,7 @@ Proyecto semestral de Desarrollo de Software V (8400), II semestre de 2026. Equi
 | Victorio Cibala | 4GS121-04 | Catálogo y carga de títulos desde JSON |
 | Hector Uribe | 4GS121-15 | Formulario, tabla de préstamos y lógica de renovación |
 
-[Sitio publicado](https://noriel-barrios.github.io/2026ii-dsv-proyecto-4gs121-eq03/) · [Repositorio del equipo](https://github.com/noriel-barrios/2026ii-dsv-proyecto-4gs121-eq03)
+[Sitio publicado](https://noriel-barrios.github.io/prueva/) · [Repositorio del equipo](https://github.com/noriel-barrios/prueva)
 
 ## Cómo abrirlo
 
